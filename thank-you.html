@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Booking confirmed — Deca Wakeboard Park Iloilo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+  <link rel="icon" href="https://static.wixstatic.com/media/2585b0_b9227a52c856435da83f2d68944a05e9~mv2.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Deca Wakeboard Park Iloilo home">
+      <img class="mark" src="https://static.wixstatic.com/media/2585b0_b9227a52c856435da83f2d68944a05e9~mv2.png" alt="Deca Wakepark Iloilo logo" width="34" height="34" style="border-radius:50%;object-fit:cover">
+      <span>Deca Wakeboard Park<small>Iloilo · Cable Park</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="btn btn-primary" href="/services.html">Book another</a>
+    </nav>
+  </div>
+</header>
+
+<section class="pagehead">
+  <div class="wrap" style="text-align:center">
+    <div class="done-box" style="max-width:620px;margin:0 auto;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--onocean)">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="color:var(--aqua)"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 style="color:#fff;font-family:var(--fdisplay);text-transform:uppercase;font-weight:400;font-size:2rem">You're booked in!</h3>
+      <p>Your booking is confirmed and your order is on its way to your inbox. We can't wait to see you ride at Deca Wakeboard Park Iloilo.</p>
+      <p id="order" class="note" style="color:var(--onocean-dim)"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+        <a class="btn btn-ocean" href="/services.html">Book another session</a>
+        <a class="btn btn-ghost on-ocean" href="/#visit">Plan your visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal" style="border-top:0;margin-top:0">
+      <span>© <span id="year">2026</span> Deca Wakeboard Park Iloilo</span>
+      <span>Prawn St., Deca Homes 3, Pavia, Iloilo</span>
+    </div>
+  </div>
+</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+var oid=new URLSearchParams(location.search).get('orderId');
+if(oid)document.getElementById('order').textContent='Order reference: '+oid;
+</script>
+</body>
+</html>
