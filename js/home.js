@@ -1,12 +1,12 @@
 // Home page: show the first page of live Bookings services (read from Wix).
-import { createServicesStore } from "/js/wix/services-store.js";
-import { serviceCardHTML } from "/js/cards.js";
+import { createServicesStore } from "./wix/services-store.js";
+import { serviceCardHTML } from "./cards.js";
 
 var grid = document.getElementById("services");
 
 function render(s) {
   if (s.error) {
-    grid.innerHTML = '<div class="error-box">We couldn\'t load sessions just now. Please try again shortly, or visit the <a href="/services.html">sessions page</a>.</div>';
+    grid.innerHTML = '<div class="error-box">We couldn\'t load sessions just now. Please try again shortly, or visit the <a href="services.html">sessions page</a>.</div>';
     return;
   }
   if (s.services === null) {

@@ -1,7 +1,7 @@
 // Sessions listing: live from the Bookings services store, with filters + load more + JSON-LD.
-import { createServicesStore, OTHER_LOCATIONS_ID } from "/js/wix/services-store.js";
-import { servicesJsonLd, jsonLdText } from "/js/wix/services-core.js";
-import { serviceCardHTML, esc } from "/js/cards.js";
+import { createServicesStore, OTHER_LOCATIONS_ID } from "./wix/services-store.js";
+import { servicesJsonLd, jsonLdText } from "./wix/services-core.js";
+import { serviceCardHTML, esc } from "./cards.js";
 
 var grid = document.getElementById("services");
 var filtersEl = document.getElementById("filters");
@@ -63,7 +63,7 @@ function render(s) {
   // JSON-LD ItemList for search engines, refreshed when the page changes.
   try {
     var data = jsonLdText(servicesJsonLd(s.services, function (slug) {
-      return location.origin + "/service.html?slug=" + encodeURIComponent(slug);
+      return location.origin + "service.html?slug=" + encodeURIComponent(slug);
     }));
     if (!ldEl) { ldEl = document.createElement("script"); ldEl.type = "application/ld+json"; document.head.appendChild(ldEl); }
     ldEl.textContent = data;

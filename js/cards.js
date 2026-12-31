@@ -18,7 +18,7 @@ export function priceText(s) {
 
 // A card is a link to the service's own page (DESIGN floor: a card that shows a thing links to it).
 export function serviceCardHTML(s) {
-  var href = "/service.html?slug=" + encodeURIComponent(s.slug || "");
+  var href = "service.html?slug=" + encodeURIComponent(s.slug || "");
   var meta = [];
   if (s.durationLabel) meta.push(esc(s.durationLabel));
   if (s.offeredDays) meta.push(esc(s.offeredDays));

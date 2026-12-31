@@ -1,9 +1,9 @@
 // Service page: live service detail + the Wix Bookings booking surface (books through Checkout & Orders).
-import { fetchServiceBySlug } from "/js/wix/services.js";
-import { isNotFound } from "/js/wix/services-core.js";
-import { createBookingFlowStore } from "/js/wix/booking-flow-store.js";
-import { phoneCountryOptions, phoneCountryLabel } from "/js/wix/phone-core.js";
-import { esc } from "/js/cards.js";
+import { fetchServiceBySlug } from "./wix/services.js";
+import { isNotFound } from "./wix/services-core.js";
+import { createBookingFlowStore } from "./wix/booking-flow-store.js";
+import { phoneCountryOptions, phoneCountryLabel } from "./wix/phone-core.js";
+import { esc } from "./cards.js";
 
 var heroEl = document.getElementById("svc-hero");
 var sectionEl = document.getElementById("booking-section");
@@ -365,7 +365,7 @@ function priceLine(s) { return s.price ? (s.priceFrom ? "From " : "") + s.price 
       if (s.addedToCart) {
         actions += '<div class="notice" style="margin-top:0">Added to your cart.</div>';
         actions += '<button type="button" class="btn btn-primary" id="do-checkout">Checkout now</button>';
-        actions += '<a class="btn btn-ghost" href="/services.html">Keep browsing</a>';
+        actions += '<a class="btn btn-ghost" href="services.html">Keep browsing</a>';
       } else {
         actions += '<button type="button" class="btn btn-primary" id="do-book"' + (bookDisabled ? " disabled" : "") + ">" + esc(btnLabel) + "</button>";
         if (s.canAddToCart) actions += '<button type="button" class="btn btn-ghost" id="do-cart"' + (s.addingToCart ? " disabled" : "") + ">" + (s.addingToCart ? "Adding…" : "Add to cart") + "</button>";
@@ -400,7 +400,7 @@ function priceLine(s) { return s.price ? (s.priceFrom ? "From " : "") + s.price 
         '<svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         "<h3>You're booked in!</h3>" +
         "<p>We've got your " + esc(typeWord(service.type).toLowerCase()) + " reserved. See you on the water at Deca Wakeboard Park Iloilo.</p>" +
-        '<p style="margin-top:16px"><a class="btn btn-ocean" href="/services.html">Book another</a></p>' +
+        '<p style="margin-top:16px"><a class="btn btn-ocean" href="services.html">Book another</a></p>' +
       "</div>";
   }
 
@@ -425,7 +425,7 @@ function priceLine(s) { return s.price ? (s.priceFrom ? "From " : "") + s.price 
     var price = priceLine(service);
     heroEl.innerHTML =
       '<div>' +
-        '<a class="backlink" href="/services.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All sessions</a>' +
+        '<a class="backlink" href="services.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All sessions</a>' +
         '<h1>' + esc(service.name) + "</h1>" +
         (service.tagLine ? '<p class="tl">' + esc(service.tagLine) + "</p>" : "") +
         '<div class="facts">' + facts.join("") + "</div>" +
